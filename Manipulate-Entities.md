@@ -1,4 +1,4 @@
-## Creating entities
+## Create entities
 Entity in ECS is number that hold reference to a set of components. Therefore, an entity is defined by its combination of components.
 There are two ways (overloading) to create an entity
 ### Using array of component or object of components
@@ -53,4 +53,15 @@ If an entity contain too many component, using an object to store return instanc
             velocity.name = 'overrided example';
         }
     );
+```
+## Delete entities
+Each entity is associated with a `number` as an ID. You can use this ID to destroy an object. 
+ID of entities can only be obtained through [query]() and only if the entity signature fully match the query's filter.
+```Javascript
+    this.admin.queryAll([Transform, Velocity],
+        ([transform, velocity], entityID) => {
+            if (entityID) { //entityID may be null if signature don't match
+                this.admin.deleteEntity(entityID);
+            }
+        };
 ```
