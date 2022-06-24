@@ -57,3 +57,8 @@ You can store the admin object reference anywhere that suitable. A basic follow 
         this.admin.update(dt);
     }
 ```
+## Component
+Components are `ecs.Component` objects that should be used only to contain data and utilities function to access the data. There shouldn't be any behavior or calculation make by these objects.\
+There are two inherit properties of a component that take effect on creation is `activeOnCreation` and activeByAll`. Those two are use for [communication] between system.
+## System
+
