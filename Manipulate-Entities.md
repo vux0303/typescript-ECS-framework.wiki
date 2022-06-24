@@ -4,7 +4,7 @@ There are two ways (overloading) to create an entity
 ### Using array of component or object of components
 <u>Parameter:</u>
 * components `Array` | `Object`
-* initCB `Function`
+* initCB `FilterResultHandler<T>`
 * opt `CreateOption`
 
 <u>Return:</u> `Number`
@@ -54,6 +54,21 @@ If an entity contain too many component, using an object to store return instanc
         }
     );
 ```
+### Create Options
+As shown in parameter list, `createEntity()` accept an object of `CreateOption` as argument when creating an entity. 
+There are two options available for now: 
+* pool: All entity are pooled. If no pool size option provided, default size will be 1. Pool will resize if exceeded by adding an initial pool size (+n).
+* [Signals]()
+```Javascript
+    //Transform and Velocity are extended from ecs.Component
+    this.admin.createEntity([Transform, Velocity],
+        ([transform, velocity]) => {
+            transform.name = 'example';
+            velocity.name = 'example';
+        }, {
+            pool: 16; //this will allocate 16 entity in memory but only initiate one of them with the callback in second argument
+        };
+```
 ## Delete entities
 Each entity is associated with a `number` as an ID. You can use this ID to destroy an object. 
 ID of entities can only be obtained through [query]() and only if the entity signature fully match the query's filter.
@@ -64,4 +79,29 @@ ID of entities can only be obtained through [query]() and only if the entity sig
                 this.admin.deleteEntity(entityID);
             }
         };
+```
+## Recycle entities
+All entity in the framework are pooled. So instead of release an entity from memory, you can put them back to the pool and reuse them later.
+
+<u>Parameter:</u>
+* entity `number`
+* signature `Filter`
+* reset `FilterResultHandler<T>`
+* blueprint? `Blueprint<T, any>`
+
+<u>Return:</u> `void`
+```Javascript
+    this.admin.queryAll([Transform, Velocity],
+        ([transform, velocity], entityID) => {
+            if (entityID) {
+                this.admin.recycle(entityID, [Transform, Velocity], (t, v) => {
+                    t.name = 'default'; //you can use call back reset component data
+                    v.name = 'default';
+                });
+            }
+        };
+
+    //or you can you the blueprint of the entity to reset its data
+    //you could provide callback in this case instead of passing null. In that case, the entity reset using blueprint first, then calling the callback
+    this.admin.recycle(entityID, null, null, blueprint);
 ```
