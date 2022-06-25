@@ -1,6 +1,5 @@
 ## Create entities
-Entity in ECS is number that hold reference to a set of components. Therefore, an entity is defined by its combination of components.
-There are two ways (overloading) to create an entity
+Entity in ECS is number that hold reference to a set of components. Therefore, an entity is defined by its combination of components, this set of component class type then called 'signature' of the entity. There are two ways (overloading) to create an entity.
 ### Using array of component or object of components
 <u>Parameter:</u>
 * components `Array` | `Object`
@@ -11,7 +10,7 @@ There are two ways (overloading) to create an entity
 
 ```Javascript
     //Transform and Velocity are extended from ecs.Component
-    this.admin.createEntity([Transform, Velocity],      //component classes are used to create this entity
+    this.admin.createEntity([Transform, Velocity],      //component classes are used to create this entity, defined its signature
         ([transform, velocity]) => {                    //a callback with created instances argument to let you initiate them
             transform.name = 'example';
             velocity.name = 'example';
