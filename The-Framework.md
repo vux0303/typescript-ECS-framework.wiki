@@ -20,7 +20,7 @@ This framework follow the classic definition of ECS:
 * [`getSingleton`]() Access to a singleton instance.
 * [`addComponent`]() Add one or many component to an entity.
 * [`removeComponent`]() Remove one or many component to an entity.
-* [`registerSystem`](https://github.com/vux0303/typescript-ECS-framework/wiki/The-Framework/_edit#register-a-system) Register a system.
+* [`registerSystem`](https://github.com/vux0303/typescript-ECS-framework/wiki/The-Framework#register-a-system) Register a system.
 * [`update`]() Update game world created by an Admin.
 
 <u>Create an Admin</u>
