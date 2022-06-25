@@ -20,7 +20,7 @@ This framework follow the classic definition of ECS:
 * [`getSingleton`]() Access to a singleton instance.
 * [`addComponent`]() Add one or many component to an entity.
 * [`removeComponent`]() Remove one or many component to an entity.
-* [`registerSystem`]() Register a system.
+* [`registerSystem`](https://github.com/vux0303/typescript-ECS-framework/wiki/The-Framework/_edit#register-a-system) Register a system.
 * [`update`]() Update game world created by an Admin.
 
 <u>Create an Admin</u>
@@ -58,7 +58,50 @@ You can store the admin object reference anywhere that suitable. A basic follow 
     }
 ```
 ## Component
-Components are `ecs.Component` objects that should be used only to contain data and utilities function to access the data. There shouldn't be any behavior or calculation make by these objects.\
-There are two inherit properties of a component that take effect on creation is `activeOnCreation` and activeByAll`. Those two are use for [communication] between system.
+Components are `ecs.Component` objects that should be used only to contain data and utilities function to access the data. There shouldn't be any behavior or calculation make by these objects.
+```Javascript
+    class ExampleComponent extends ecs.Component {
+        //data records should have initial values
+        dataRecord1: string = 'example';
+        dataRecord2: number = 0'
+    }
+```
+There are two inherit properties of a component that take effect on creation is `activeOnCreation` and `activeByAll`. Those two are used for [communication between system]().
 ## System
+Systems should contain only behavior and calculation on data of components. A system contain a reference to admin object.
+```Javascript
+    class ExampleSystem extends ecs.System {
 
+        //called when you register a system
+        onRegister() {
+            
+        }
+        
+        //this.admin is inherited from ecs.System
+        onUpdate(dt) {
+            //example query
+            this.admin.query([Velocity, Position], (vel, pos) => {
+                pos.x += vel.x * dt;
+            })
+        }
+
+        onLaterUpdate(dt) {
+        }
+    }
+```
+### Register a system
+```javascript
+    function createGame(): ecs.Admin {
+        let admin = new ecs.Admin();
+        
+        //create entities
+        ...
+
+        //register systems
+        admin.registerSystem(System1); //you can pass what kind of system you want to register, the admin will instantiate for you
+        admin.regisSystem(new System2()); // or can pass an object directly. That mean a system can be update many times.
+
+        return admin;
+    }
+```
+Systems execution order will base on the order you register them.
