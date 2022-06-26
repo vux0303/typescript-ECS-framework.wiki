@@ -80,7 +80,7 @@ Systems should contain only behavior and calculation on data of components. A sy
         //this.admin is inherited from ecs.System
         onUpdate(dt) {
             //example query
-            this.admin.query([Velocity, Position], (vel, pos) => {
+            this.admin.queryAll([Velocity, Position], (vel, pos) => {
                 pos.x += vel.x * dt;
             })
         }
