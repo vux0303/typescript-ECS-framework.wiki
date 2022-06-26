@@ -21,7 +21,7 @@ This framework follow the classic definition of ECS:
 * [`addComponent`](https://github.com/vux0303/typescript-ECS-framework/wiki/Manipulate-Entities#add-component) Add one or many component to an entity.
 * [`removeComponent`](https://github.com/vux0303/typescript-ECS-framework/wiki/Manipulate-Entities#remove-component) Remove one or many component to an entity.
 * [`registerSystem`](https://github.com/vux0303/typescript-ECS-framework/wiki/The-Framework#register-a-system) Register a system.
-* [`update`](https://github.com/vux0303/typescript-ECS-framework/wiki/Guideline/_edit#admin) Update game world created by an Admin.
+* [`update`](https://github.com/vux0303/typescript-ECS-framework/wiki/Guideline#admin) Update game world created by an Admin.
 
 <u>Create an Admin</u>
 ```javascript
