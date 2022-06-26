@@ -45,7 +45,7 @@ Define component as a signal when creating an entity
         };
 ```
 signals is a option of `CreateOpion`, same as pool.\
-Since signals are just components, no duplicate rule still applied, even with regular components.\
+Since signals are just components, no duplicate rule still applied, counting regular components.\
 Since a component are defined as signal when creating, it can be a regular components in creating other entities. This shouldn't happened because it make component having multiple roles.
 >May enforce this with a separated class to define signals.
 ### Query active signals
