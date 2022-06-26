@@ -1,5 +1,5 @@
 
-## Query
+## Query All
 Query is used to iterate over all entities with a specific set of components, this set is called a `Filter`.\
 If you run a query using a Filter [A, B] (A,B are `ecs.Component`), all entities that contain component A and B will be matched. For example:
 * [A, B]
