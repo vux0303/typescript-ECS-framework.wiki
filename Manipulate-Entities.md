@@ -104,3 +104,40 @@ All entity in the framework are pooled. So instead of release an entity from mem
     //you could provide callback in this case instead of passing null. In that case, the entity reset using blueprint first, then calling the callback
     this.admin.recycle(entityID, null, null, blueprint);
 ```
+## Add component
+`addComponents` allow adding components or signals
+
+<u>Parameter:</u>
+* entity `number`
+* components `Filter`
+* signals `Filter`
+* initNewComponentCB `Function`
+
+<u>Return:</u> `void`
+```Javascript
+    this.admin.queryAll([Transform, Velocity],
+        ([transform, velocity], entityID) => {
+            if (entityID) {
+                this.admin.addComponents(entityID, [Component1, Component2], [Signal1, Signal2], ([c1, c2], [s1, s2]) => {
+                     //initiate value for c1, c2, s1, s2
+                });
+            }
+        };
+```
+## Remove component
+`removeComponents` allow removing components or signals
+
+<u>Parameter:</u>
+* entity `number`
+* components `Filter`
+* signals `Filter`
+
+<u>Return:</u> `void`
+```Javascript
+    this.admin.queryAll([Transform, Velocity],
+        ([transform, velocity], entityID) => {
+            if (entityID) {
+                this.admin.removeComponents(entityID, [Component1, Component2], [Signal1, Signal2]});
+            }
+        };
+```
