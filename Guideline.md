@@ -66,7 +66,7 @@ Components are `ecs.Component` objects that should be used only to contain data 
         dataRecord2: number = 0'
     }
 ```
-There are two inherit properties of a component that take effect on creation is `activeOnCreation` and `activeByAll`. Those two are used for [communication between system]().
+There are two inherit properties of a component that take effect on creation is `activeOnCreation` and `activeByAll`. Those two are used for [communication between system](https://github.com/vux0303/typescript-ECS-framework/wiki/Query).
 ## System
 Systems should contain only behavior and calculation on data of components. A system contain a reference to admin object.
 ```Javascript
