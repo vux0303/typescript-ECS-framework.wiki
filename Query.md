@@ -83,3 +83,58 @@ In case of `activeByAll`, the framework only check on its first class properties
 Once a signal activated, it only last one frame. It will be set to inactive before the next frame by the framework.
 
 >Internally, a signal detect changes using Javascript built-in [proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) which is quite slow in performance. This design it is simpler to implement and I don't have to worry about memory layout to run query concurrently in the first place (like Unity) since Javascript doesn't really support multi-threading for now.
+## Singleton components
+Singleton components are components that are not belong to a particular entities and there are one unique instance of them by admins. If a component class defined as singleton, they can not be used as component for creating entities.
+
+<u>Add a singleton</u>
+```Javascript
+    this.admin.addSingleton([SingletonClass], (singletonInstance) => {
+        //initiate singletonInstance
+    })
+```
+<u>Access a singleton</u>
+
+Singletons can be accessed directly by admin
+```Javascript
+    //use class
+    let singleton = this.admin.getSingleton(SingletonClass);
+    //or use class name
+    let singleton = this.admin.getSingleton("SingletonClass");
+```
+or using query.
+```Javascript
+    class ExampleSystem extends ecs.System {
+
+        onUpdate(dt) {
+            this.admin.queryAll([A, B, Singleton], (a, b, singleton, enityID) => {
+
+            })
+        }
+    }
+```
+To avoid multiple call to `getSingleton`, can include singleton class to your filter like above example or cache the instance outside of query like this.
+```Javascript
+    class ExampleSystem extends ecs.System {
+
+        onUpdate(dt) {
+            let singleton = this.admin.getSingleton(Singleton);
+            this.admin.queryAll([A, B], (a, b, enityID) => {
+                //so you can access the singleton here
+            })
+        }
+    }
+```
+or even better
+```Javascript
+    class ExampleSystem extends ecs.System {
+        singleton: Singleton;
+        onRegister() {
+            this.singleton = this.admin.getSingleton(Singleton);
+        }
+        onUpdate(dt) {
+            this.admin.queryAll([A, B], (a, b, enityID) => {
+                
+            })
+        }
+    }
+```
