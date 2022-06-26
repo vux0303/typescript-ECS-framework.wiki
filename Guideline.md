@@ -14,14 +14,14 @@ This framework follow the classic definition of ECS:
 * [`createEntity`](https://github.com/vux0303/typescript-ECS-framework/wiki/Manipulate-Entities#create-entities) Create entity using a group of components or a blueprint.
 * [`deleteEntity`](https://github.com/vux0303/typescript-ECS-framework/wiki/Manipulate-Entities#delete-entities) Delete an entity using its id.
 * [`recycle`](https://github.com/vux0303/typescript-ECS-framework/wiki/Manipulate-Entities#recycle-entities) Put an entity back to entity pool.
-* [`queryAll`]() Access to all component instances with a particular filter.
-* [`queryActive`]() Access to all active component instances with a particular filter.
-* [`addSingleton`]() Define component as global singleton.
-* [`getSingleton`]() Access to a singleton instance.
-* [`addComponent`]() Add one or many component to an entity.
-* [`removeComponent`]() Remove one or many component to an entity.
+* [`queryAll`](https://github.com/vux0303/typescript-ECS-framework/wiki/Query#query-all) Access to all component instances with a particular filter.
+* [`queryActive`](https://github.com/vux0303/typescript-ECS-framework/wiki/Query#query-active-signals) Access to all active component instances with a particular filter.
+* [`addSingleton`](https://github.com/vux0303/typescript-ECS-framework/wiki/Query#singleton-components) Define component as global singleton.
+* [`getSingleton`](https://github.com/vux0303/typescript-ECS-framework/wiki/Query#singleton-components) Access to a singleton instance.
+* [`addComponent`](https://github.com/vux0303/typescript-ECS-framework/wiki/Manipulate-Entities#add-component) Add one or many component to an entity.
+* [`removeComponent`](https://github.com/vux0303/typescript-ECS-framework/wiki/Manipulate-Entities#remove-component) Remove one or many component to an entity.
 * [`registerSystem`](https://github.com/vux0303/typescript-ECS-framework/wiki/The-Framework#register-a-system) Register a system.
-* [`update`]() Update game world created by an Admin.
+* [`update`](https://github.com/vux0303/typescript-ECS-framework/wiki/Guideline/_edit#admin) Update game world created by an Admin.
 
 <u>Create an Admin</u>
 ```javascript
