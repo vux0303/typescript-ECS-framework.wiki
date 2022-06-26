@@ -78,6 +78,8 @@ There two other ways to access inactive signals to activate them:
 * use `queryAll`, this query treat signals as regular component.
 * use `ecs.Sibling`, signals also count as siblings.
 
-In case of `activeByAll`, the framework only check on its first class properties by its references, no nested properties or incursion check involved. 
+In case of `activeByAll`, the framework only check on its first class properties by its references, no nested properties or incursion check involved.
+
+Once a signal activated, it only last one frame. It will be set to inactive before the next frame by the framework.
 
 >Internally, a signal detect changes using Javascript built-in [proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) which is quite slow in performance. This design it is simpler to implement and I don't have to worry about memory layout to run query concurrently in the first place (like Unity) since Javascript doesn't really support multi-threading for now.
