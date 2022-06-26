@@ -59,7 +59,7 @@ When using `queryAcitve`, assume all components are active. Only signals can cha
         }
     })
 ```
-<u>How to active a signal<\u>
+<u>How to active a signal?</u>
 
 A signal become become active if one property or all properties are changed depend on your choice when creating them. By changing, it use equal comparison (===) so be careful with reference types.\
 Signals have inherit `activeByAll` property that is `false` by default. Set to `true` if you when it active by changing all properties. Otherwise, it become active by any property change. This is default option.\
