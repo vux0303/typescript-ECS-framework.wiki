@@ -88,8 +88,6 @@ You also have to add this processor to the `repConfig` object before initiate an
 ```Javascript
 repConfig.messageShipSystem = MessageShipSystem;
 ```
-### RepAttachmentComponent
-
-<p align="center">
-<img src="https://user-images.githubusercontent.com/68641363/176211793-f2f3aa07-cc6e-4d80-bfd8-56778d10d33f.png" width="800"/>
-</p>
+## RepAttachmentComponent
+Decorators only mark properties of a component class. To synchronize a component instance, add a `RepAttachmentComponent` to entities that you wish to synchronize their components.\
+`ReplicationSystem` will execute logic on this component so don't forget to register this system as your last systems.
