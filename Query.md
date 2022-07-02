@@ -26,7 +26,7 @@ Follow the example, since you only query for A and B, there only instance of A a
     }
 ```
 Query should only perform in a system.
->To do: I follow the Archetype approach of designing an ECS where Archetype is a group of entities share the same signature. Those query should be an object so it can cache the Archetype it iterate on. For now, a query iterate on all the archetypes causing negative impact on performance. 
+>To do: I follow the Archetype approach of designing an ECS where Archetype is a group of entities share the same signature. Those query should be an object so it can cache the Archetype it iterate over. For now, a query iterate over all the archetypes causing negative impact on performance. 
 ## Signal
 Signal is useful if use want a system to run conditionally, not by every frames. Signals are just components that have an state of active/inactive.\
 Define component as a signal when creating an entity
